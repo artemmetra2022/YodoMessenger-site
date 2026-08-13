@@ -398,6 +398,49 @@ table.admin-table tr:last-child td{border-bottom:none}
   .cta-band{padding:36px 22px}
 }
 
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  section{padding:40px 0}
+  .hero{padding-top:32px;padding-bottom:36px;gap:32px}
+  .hero h1{max-width:none}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{width:100%}
+  .hero-meta{gap:12px;font-size:12.5px}
+  .phone-frame{width:220px}
+  .float-card{display:none}
+
+  .download-panel{padding:24px 18px;border-radius:18px}
+  .dl-left h3{font-size:20px}
+  .dl-badges{gap:8px}
+  .badge{font-size:11.5px;padding:7px 10px}
+  .dl-right{min-width:0;width:100%}
+
+  .version-row{flex-wrap:wrap;gap:8px;padding:14px 0}
+  .v-left{flex-wrap:wrap;gap:8px}
+  .v-notes{font-size:12.5px}
+
+  .steps{gap:12px}
+  .stack-grid{gap:10px}
+
+  .cta-band{padding:28px 18px;border-radius:18px}
+  .cta-row{flex-direction:column;align-items:stretch}
+  .cta-row .btn{width:100%}
+
+  .foot-bottom{flex-direction:column;align-items:flex-start;gap:8px}
+
+  .two-col{gap:14px}
+  .card{padding:20px}
+  table.admin-table{display:block;overflow-x:auto;white-space:nowrap}
+  .code-block{font-size:12px;padding:14px 16px}
+
+  .brand-name{font-size:15.5px}
+  .btn-sm{padding:7px 12px;font-size:12.5px}
+}
+
+/* prevent any accidental horizontal overflow on small screens */
+html,body{overflow-x:hidden}
+img,svg,video{max-width:100%;height:auto}
+
 /* mobile nav drawer */
 .mnav{
   position:fixed;inset:0;background:rgba(6,8,12,.7);backdrop-filter:blur(6px);
