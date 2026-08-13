@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админка · Публикация релиза — YodoMessenger</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="bg-field"></div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="../index.html" class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12L21 4L14 21L11 13L3 12Z" fill="white"/></svg></span>
+      <span class="brand-name">Yodo<span class="dim">Messenger</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="../index.html">Главная</a>
+      <a href="../download.html">Скачать</a>
+      <a href="index.html" class="active">Админка</a>
+    </nav>
+    <div class="nav-right">
+      <a href="https://github.com/artemmetra2022/YODOMessenger/releases/new" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">Открыть GitHub Releases</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Только для владельца проекта</span>
+      <h1>Публикация новой версии</h1>
+      <p>Сайт статический (GitHub Pages) и не хранит секретных ключей, поэтому APK не загружается напрямую отсюда — это было бы небезопасно: любой токен, вставленный в код страницы, доступен всем посетителям сайта. Вместо этого форма ниже готовит всё для публикации в GitHub Releases за 30 секунд, а сайт сам подхватит новый файл.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="alert alert-info">
+        Страница «Скачать» и главная всегда показывают самый свежий релиз репозитория <span class="mono">artemmetra2022/YODOMessenger</span> автоматически — публикация через GitHub Releases обновляет сайт без правок кода.
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>1. Подготовьте релиз</h3>
+          <p>Заполните форму — она сгенерирует тег версии, заголовок и текст релиза в нужном формате.</p>
+
+          <div class="form-field">
+            <label for="tag">Версия (тег), напр. v1.4.0</label>
+            <input type="text" id="tag" placeholder="v1.4.0">
+          </div>
+          <div class="form-field">
+            <label for="title">Заголовок релиза</label>
+            <input type="text" id="title" placeholder="YodoMessenger 1.4.0 — офлайн-режим и роли">
+          </div>
+          <div class="form-field">
+            <label for="notes">Что нового (по одному пункту на строку)</label>
+            <textarea id="notes" placeholder="Исправлена загрузка обложки канала&#10;Работает переход в Избранное из профиля&#10;Пересланные посты каналов теперь показывают источник"></textarea>
+          </div>
+
+          <div class="form-field">
+            <label>APK-файл для релиза</label>
+            <div class="dropzone" id="dropzone">
+              <b>Перетащите APK сюда</b> или нажмите, чтобы выбрать файл<br>
+              <span id="file-name" style="display:block;margin-top:8px;color:var(--text-dim)"></span>
+            </div>
+            <input type="file" id="apk-input" accept=".apk" style="display:none">
+            <p class="hint">Файл не загружается на сайт — форма только считает его размер для заметок к релизу. Сама публикация происходит на GitHub (шаг 2), где вы вручную прикрепите этот же файл.</p>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="generate-btn">Сформировать текст релиза</button>
+        </div>
+
+        <div class="card">
+          <h3>2. Опубликуйте на GitHub</h3>
+          <p>Скопируйте сформированные поля и вставьте их в стандартную форму GitHub Releases — это официальный, безопасный способ загрузки файлов в ваш репозиторий.</p>
+
+          <div class="form-field">
+            <label>Тег</label>
+            <div class="code-block mono" id="out-tag">—</div>
+          </div>
+          <div class="form-field">
+            <label>Заголовок</label>
+            <div class="code-block mono" id="out-title">—</div>
+          </div>
+          <div class="form-field">
+            <label>Описание релиза (Markdown)</label>
+            <div class="code-block" id="out-notes" style="white-space:pre-wrap">—</div>
+          </div>
+
+          <a class="btn btn-primary btn-block" id="open-gh-btn" href="https://github.com/artemmetra2022/YODOMessenger/releases/new" target="_blank" rel="noopener">Открыть форму нового релиза на GitHub →</a>
+          <p class="hint">На открывшейся странице: вставьте тег и заголовок, вставьте описание, перетащите тот же APK-файл в область прикрепления файлов внизу формы, нажмите «Publish release». Через несколько секунд файл появится на этом сайте автоматически.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:8px">
+        <h3>Почему нет прямой загрузки с сайта</h3>
+        <p>GitHub Pages — статический хостинг без сервера. Публикация файла в приватный или защищённый ресурс (Releases) требует токена доступа с правами на запись в репозиторий. Если такой токен встроить в JavaScript статической страницы, его сможет увидеть и использовать любой посетитель сайта — это прямая угроза безопасности репозитория. Поэтому загрузка файла остаётся на стороне GitHub, где она защищена вашим личным входом, а сайт лишь читает публичные, доступные только для чтения данные о релизах.</p>
+      </div>
+
+      <div class="card">
+        <h3>Текущий последний релиз (проверка)</h3>
+        <div class="version-list" data-role="version-list">
+          <p style="color:var(--text-faint);font-size:13.5px">Загрузка…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-bottom" style="border-top:none;padding-top:0">
+    <span>© 2026 YodoMessenger · Раздел админки не индексируется поисковиками</span>
+    <a href="../index.html" style="color:var(--accent-2);text-decoration:none">← Вернуться на сайт</a>
+  </div>
+</footer>
+
+<script src="../assets/app.js"></script>
+<script>
+  const dz = document.getElementById('dropzone');
+  const input = document.getElementById('apk-input');
+  const fname = document.getElementById('file-name');
+  let chosenFile = null;
+
+  dz.addEventListener('click', () => input.click());
+  ['dragenter','dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('drag'); }));
+  dz.addEventListener('drop', e => {
+    const f = e.dataTransfer.files[0];
+    if(f) handleFile(f);
+  });
+  input.addEventListener('change', e => { if(e.target.files[0]) handleFile(e.target.files[0]); });
+
+  function handleFile(f){
+    chosenFile = f;
+    const mb = (f.size / (1024*1024)).toFixed(1);
+    fname.textContent = `${f.name} · ${mb} МБ`;
+  }
+
+  document.getElementById('generate-btn').addEventListener('click', () => {
+    const tag = document.getElementById('tag').value.trim() || 'v0.0.0';
+    const title = document.getElementById('title').value.trim() || 'YodoMessenger';
+    const notesRaw = document.getElementById('notes').value.trim();
+    const notesLines = notesRaw.split('\n').map(l => l.trim()).filter(Boolean);
+    const notesMd = notesLines.length
+      ? notesLines.map(l => `- ${l}`).join('\n')
+      : '- —';
+    const sizeLine = chosenFile ? `\n\n**Файл:** \`${chosenFile.name}\` (${(chosenFile.size/(1024*1024)).toFixed(1)} МБ)` : '';
+
+    document.getElementById('out-tag').textContent = tag;
+    document.getElementById('out-title').textContent = title;
+    document.getElementById('out-notes').textContent = `## Что нового\n${notesMd}${sizeLine}`;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Разработка — YodoMessenger</title>
+<meta name="description" content="Технологический стек, архитектура и история разработки YodoMessenger — Kotlin, Jetpack Compose, Firebase, Hilt.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="bg-field"></div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12L21 4L14 21L11 13L3 12Z" fill="white"/></svg></span>
+      <span class="brand-name">Yodo<span class="dim">Messenger</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="features.html">Функции</a>
+      <a href="download.html">Скачать</a>
+      <a href="development.html" class="active">Разработка</a>
+      <a href="about.html">О проекте</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <a href="development.html" class="on">RU</a>
+        <a href="en/development.html">EN</a>
+      </div>
+      <a href="download.html" class="btn btn-primary btn-sm">Скачать APK</a>
+      <button class="burger" aria-label="Меню">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav">
+  <div class="mnav-panel">
+    <button class="mnav-close">✕ Закрыть</button>
+    <a href="index.html">Главная</a>
+    <a href="features.html">Функции</a>
+    <a href="download.html">Скачать</a>
+    <a href="development.html">Разработка</a>
+    <a href="about.html">О проекте</a>
+    <a href="en/development.html">English version</a>
+  </div>
+</div>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Под капотом</span>
+      <h1>Как устроена разработка YodoMessenger</h1>
+      <p>Личный проект, который растёт итеративно: от простого Firebase-мессенджера до приложения с ролями, модерацией и офлайн-режимом.</p>
+      <div class="hero-cta" style="margin-top:24px">
+        <a href="https://github.com/artemmetra2022/YODOMessenger" class="btn btn-primary" target="_blank" rel="noopener">Открыть репозиторий на GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Стек</span>
+        <h2>Технологии</h2>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-chip"><span class="k">Язык</span><span class="v">Kotlin</span></div>
+        <div class="stack-chip"><span class="k">UI</span><span class="v">Jetpack Compose</span></div>
+        <div class="stack-chip"><span class="k">Архитектура</span><span class="v">MVVM · Clean</span></div>
+        <div class="stack-chip"><span class="k">DI</span><span class="v">Hilt</span></div>
+        <div class="stack-chip"><span class="k">Бэкенд</span><span class="v">Firebase / Firestore</span></div>
+        <div class="stack-chip"><span class="k">Push</span><span class="v">Cloud Functions + Worker</span></div>
+        <div class="stack-chip"><span class="k">Офлайн</span><span class="v">Nearby Connections</span></div>
+        <div class="stack-chip"><span class="k">CI/CD</span><span class="v">GitHub Actions</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Архитектура</span>
+        <h2>Организация кода</h2>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Клиент (Android)</h3>
+          <ul>
+            <li>Слой UI на Compose со стейт-хойстингом и единым источником правды через ViewModel</li>
+            <li>Внедрение зависимостей через Hilt на всех уровнях, включая экраны внутри <span class="mono">CompositionLocalProvider</span></li>
+            <li>Локализация поднята на уровень <span class="mono">MainActivity</span>, компоненты переключения языка — stateless</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Бэкенд (Firebase)</h3>
+          <ul>
+            <li>Firestore как основная база данных с индексами (<span class="mono">firestore.indexes.json</span>) и правилами безопасности</li>
+            <li>Cloud Functions и отдельный push-worker для доставки уведомлений</li>
+            <li>Подколлекции для админ-логов, жалоб и уникальности username каналов</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Хронология</span>
+        <h2>Путь проекта</h2>
+        <p>Основные этапы развития — от базового мессенджера до текущей версии.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <h4>Фундамент</h4>
+          <p>Базовый Firebase-мессенджер: аутентификация, чаты, отправка сообщений, читерсипты (двойные галочки).</p>
+        </div>
+        <div class="tl-item">
+          <h4>Идентичность и безопасность</h4>
+          <p>PIN-блокировка (SHA-256 + соль), двухфакторная аутентификация (PBKDF2, 120k итераций), принудительное завершение сессий на устройствах через <span class="mono">AuthEventBus</span>.</p>
+        </div>
+        <div class="tl-item">
+          <h4>Общение и UX</h4>
+          <p>Цветные аватары-инициалы, фильтры чатов, PIN-жесты для реплая/пересылки, голосовые сообщения, живой статус «онлайн».</p>
+        </div>
+        <div class="tl-item">
+          <h4>Каналы и поиск</h4>
+          <p>Полноценные каналы с профилем владельца, лентой-карточками, уникальными username и двухтабовым поиском.</p>
+        </div>
+        <div class="tl-item">
+          <h4>Роли и модерация</h4>
+          <p>Гранулярная система ролей и разрешений (<span class="mono">ChatRole</span>, <span class="mono">Permission</span>), журнал администратора, очередь жалоб с атомарными действиями.</p>
+        </div>
+        <div class="tl-item">
+          <h4>Офлайн и устойчивость</h4>
+          <p>Режим «Рядом» на Nearby Connections, отладка зависаний advertising/discovery, CI/CD на GitHub Actions.</p>
+        </div>
+        <div class="tl-item">
+          <h4>Полировка UI (сейчас)</h4>
+          <p>Универсальное сокращение длинных сообщений, полноэкранный просмотр постов, общий проход по анимациям, цветам и производительности.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Участие</span>
+        <h2>Как помочь проекту</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Сообщите об ошибке</h3>
+          <p>Опишите проблему в разделе Issues на GitHub — желательно с логами.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Предложите функцию</h3>
+          <p>Идеи и пожелания принимаются через Issues с меткой «feature request».</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Изучите код</h3>
+          <p>Репозиторий открыт — клонируйте и собирайте самостоятельно через Gradle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="brand" style="margin-bottom:14px">
+          <span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12L21 4L14 21L11 13L3 12Z" fill="white"/></svg></span>
+          <span class="brand-name">Yodo<span class="dim">Messenger</span></span>
+        </a>
+        <p>Быстрый. Безопасный. Твой. Личный проект на Kotlin и Jetpack Compose.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Навигация</h5>
+        <a href="features.html">Функции</a>
+        <a href="download.html">Скачать</a>
+        <a href="development.html">Разработка</a>
+        <a href="about.html">О проекте</a>
+      </div>
+      <div class="foot-col">
+        <h5>Проект</h5>
+        <a href="https://github.com/artemmetra2022/YODOMessenger" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/artemmetra2022/YODOMessenger/releases" target="_blank" rel="noopener">Релизы</a>
+        <a href="https://github.com/artemmetra2022/YODOMessenger/issues" target="_blank" rel="noopener">Баг-трекер</a>
+      </div>
+      <div class="foot-col">
+        <h5>Язык</h5>
+        <a href="development.html">Русский</a>
+        <a href="en/development.html">English</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 YodoMessenger. Личный проект с открытым исходным кодом.</span>
+      <span class="made">Сайт сгенерирован статически · GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

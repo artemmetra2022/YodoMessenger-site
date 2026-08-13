@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features — YodoMessenger</title>
+<meta name="description" content="A full tour of YodoMessenger's features: chats, channels, roles, offline mode, security, and moderation.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="bg-field"></div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12L21 4L14 21L11 13L3 12Z" fill="white"/></svg></span>
+      <span class="brand-name">Yodo<span class="dim">Messenger</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="features.html" class="active">Features</a>
+      <a href="download.html">Download</a>
+      <a href="development.html">Development</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <a href="../features.html">RU</a>
+        <a href="features.html" class="on">EN</a>
+      </div>
+      <a href="download.html" class="btn btn-primary btn-sm">Download APK</a>
+      <button class="burger" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav">
+  <div class="mnav-panel">
+    <button class="mnav-close">✕ Close</button>
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="download.html">Download</a>
+    <a href="development.html">Development</a>
+    <a href="about.html">About</a>
+    <a href="../features.html">Русская версия</a>
+  </div>
+</div>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Full tour</span>
+      <h1>Every feature built for actual daily use</h1>
+      <p>From your first sign-in to community moderation — here's what YodoMessenger can do today.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="showcase" style="margin-bottom:12px">
+        <div class="showcase-item">
+          <div class="showcase-frame"><img src="../assets/img/screen_login.png" alt="Signing in to YodoMessenger"></div>
+          <h4>Sign in and sign up</h4>
+          <p>Email/username, phone number, or Google.</p>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-frame"><img src="../assets/img/screen_chats.png" alt="Chat list"></div>
+          <h4>Chat feed</h4>
+          <p>Quick filters and pinned channels at the top of the list.</p>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-frame"><img src="../assets/img/screen_profile.png" alt="Profile"></div>
+          <h4>Profile</h4>
+          <p>QR code for quick add, history, and devices — one tap away.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Communication</span>
+        <h2>Chats, groups, and channels</h2>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Private and group chats</h3>
+          <ul>
+            <li>Replies, reactions, and forwarding that keeps the original sender attached</li>
+            <li>Hold-to-record voice messages with a preview before sending</li>
+            <li>Scheduled and disappearing messages, drafts</li>
+            <li>Double-tick read receipts, a live online indicator, and a "typing…" status</li>
+            <li>Smart truncation of long messages with a fullscreen viewer and one-tap copy</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Channels</h3>
+          <ul>
+            <li>A dedicated channel profile with owner editing and a read-only view for subscribers</li>
+            <li>A card-style feed of channel posts (<span class="mono">ChannelScreen</span>)</li>
+            <li>Unique usernames validated live against Firestore</li>
+            <li>Two-tab search across people and channels with debounced queries</li>
+            <li>Forwarded channel posts show the originating channel, not the person who forwarded them</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Independence</span>
+        <h2>Works even without the internet</h2>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Offline "Nearby" mode</h3>
+          <ul>
+            <li>Device-to-device messaging over the Nearby Connections API</li>
+            <li>A dedicated offline entry flow with its own onboarding screen</li>
+            <li>Resilient to stale advertising/discovery sessions — reconnects without hanging</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Presence</h3>
+          <ul>
+            <li>A live "online" / "last seen" ticker</li>
+            <li>Real-time typing indicator</li>
+            <li>Force session termination on other devices via <span class="mono">AuthEventBus</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Security</span>
+        <h2>Account- and data-level protection</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 4-9 4-9-4 9-4Z" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Two-factor authentication</h3>
+          <p>PBKDF2WithHmacSHA256 with 120,000 iterations, and a dedicated <span class="mono">TwoFactorGateScreen</span> intercepting sign-in.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>PIN lock</h3>
+          <p>Salted SHA-256 hashing, configurable lock triggers, and lockout logic after failed attempts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <h3>Firestore security rules</h3>
+          <p>Document-level access rules for chats, channels, and user profiles.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Multi-device control</h3>
+          <p>A device management screen with remote force-logout of active sessions.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Flexible roles</h3>
+          <p><span class="mono">ChatRole</span> with a <span class="mono">Permission</span> enum, built-in and custom roles, all stored in Firestore.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Admin action log</h3>
+          <p>An <span class="mono">adminLog</span> subcollection with 15 event types — full moderation transparency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Community</span>
+        <h2>Moderation and reports</h2>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Report queue</h3>
+          <ul>
+            <li><span class="mono">ReportQueueScreen</span> listing every open report</li>
+            <li><span class="mono">ReportDetailScreen</span> with a moderator comment thread</li>
+            <li>Atomic resolution: message deletion and user ban in a single action</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Personalization and design</h3>
+          <ul>
+            <li>Colored initial avatars with a stable hash (<span class="mono">AvatarPalette</span>)</li>
+            <li>Profile and channel theming: gradient headers, animated avatar rings</li>
+            <li>Instant interface language switching, no activity restart required</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Ready to try it?</h2>
+        <p>Download the current APK or see how the code is put together.</p>
+        <div class="cta-row">
+          <a href="download.html" class="btn btn-primary">Download APK</a>
+          <a href="development.html" class="btn btn-ghost">About development</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="brand" style="margin-bottom:14px">
+          <span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12L21 4L14 21L11 13L3 12Z" fill="white"/></svg></span>
+          <span class="brand-name">Yodo<span class="dim">Messenger</span></span>
+        </a>
+        <p>Fast. Secure. Yours. A personal project built with Kotlin and Jetpack Compose.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Navigate</h5>
+        <a href="features.html">Features</a>
+        <a href="download.html">Download</a>
+        <a href="development.html">Development</a>
+        <a href="about.html">About</a>
+      </div>
+      <div class="foot-col">
+        <h5>Project</h5>
+        <a href="https://github.com/artemmetra2022/YODOMessenger" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/artemmetra2022/YODOMessenger/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/artemmetra2022/YODOMessenger/issues" target="_blank" rel="noopener">Issue tracker</a>
+      </div>
+      <div class="foot-col">
+        <h5>Language</h5>
+        <a href="../features.html">Русский</a>
+        <a href="features.html">English</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 YodoMessenger. An open-source personal project.</span>
+      <span class="made">Statically generated · GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

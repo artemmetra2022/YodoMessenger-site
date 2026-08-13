@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YodoMessenger — fast, secure, yours</title>
+<meta name="description" content="YodoMessenger is a Kotlin messaging app with chats, channels, an offline nearby mode, and role-based moderation. Download the APK or browse the source.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="bg-field"></div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12L21 4L14 21L11 13L3 12Z" fill="white"/></svg></span>
+      <span class="brand-name">Yodo<span class="dim">Messenger</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="features.html">Features</a>
+      <a href="download.html">Download</a>
+      <a href="development.html">Development</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <a href="../index.html">RU</a>
+        <a href="index.html" class="on">EN</a>
+      </div>
+      <a href="download.html" class="btn btn-primary btn-sm">Download APK</a>
+      <button class="burger" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav">
+  <div class="mnav-panel">
+    <button class="mnav-close">✕ Close</button>
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="download.html">Download</a>
+    <a href="development.html">Development</a>
+    <a href="about.html">About</a>
+    <a href="../index.html">Русская версия</a>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="wrap" style="display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;width:100%">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Actively developed · open source</span>
+        <h1>A messenger that stays yours — even offline.</h1>
+        <p class="lede">YodoMessenger is a Kotlin and Jetpack Compose app with chats, channels, admin roles, and offline peer-to-peer messaging via Nearby Connections when there's no internet at all.</p>
+        <div class="hero-cta">
+          <a href="download.html" class="btn btn-primary" data-role="latest-apk-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3V16M12 16L7 11M12 16L17 11M5 21H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-role="btn-label">Download APK</span>
+          </a>
+          <a href="https://github.com/artemmetra2022/YODOMessenger" class="btn btn-ghost" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.22-3.37-1.22-.46-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+            View source
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span data-role="latest-apk-meta">Loading version info…</span>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="phone-glow"></div>
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <img src="../assets/img/screen_chats.png" alt="YodoMessenger chat list" width="260">
+        </div>
+        <div class="float-card c1">
+          <span class="float-ico" style="background:rgba(52,199,89,.15);color:#34C759">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div><b>Read</b><br><span style="color:var(--text-faint)">Double-tick receipts</span></div>
+        </div>
+        <div class="float-card c2">
+          <span class="float-ico" style="background:rgba(10,132,255,.15);color:#4FA8FF">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+          <div><b>Offline nearby</b><br><span style="color:var(--text-faint)">No internet needed</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What's inside</span>
+        <h2>Everything you need to talk — nothing you don't</h2>
+        <p>From private chats to moderated channels: built on clean MVVM architecture with a Firebase backend, designed for real day-to-day load.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Chats and groups</h3>
+          <p>Private conversations, group chats, replies, reactions, and forwarding that keeps the original sender attached.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Channels</h3>
+          <p>Public channels with a card-style post feed, unique usernames, and an owner profile separate from subscribers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <h3>Offline nearby mode</h3>
+          <p>Message peers directly over Nearby Connections when there's no Wi-Fi or mobile signal at all.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Roles and permissions</h3>
+          <p>A flexible role system: built-in and custom roles, granular permissions, and a full admin action log.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 4-9 4-9-4 9-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <h3>2FA and PIN lock</h3>
+          <p>Telegram-style two-factor authentication and an app-level PIN lock with configurable triggers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Moderation and reports</h3>
+          <p>A report queue with comment threads and atomic resolution: message deletion plus user bans in one action.</p>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:36px">
+        <a href="features.html" class="btn btn-ghost">See all features →</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="showcase">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Interface</span>
+        <h2>A familiar messenger feel, refined in the details</h2>
+        <p>Dark theme by default, a clean blue accent, and chat filters right on the home screen.</p>
+      </div>
+      <div class="showcase">
+        <div class="showcase-item">
+          <div class="showcase-frame"><img src="../assets/img/screen_login.png" alt="YodoMessenger sign-in screen"></div>
+          <h4>Sign in and sign up</h4>
+          <p>Email, phone, or Google — your choice.</p>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-frame"><img src="../assets/img/screen_chats.png" alt="YodoMessenger chat list"></div>
+          <h4>Chat list</h4>
+          <p>All / Personal / Groups / Unread filters.</p>
+        </div>
+        <div class="showcase-item">
+          <div class="showcase-frame"><img src="../assets/img/screen_profile.png" alt="YodoMessenger profile screen"></div>
+          <h4>Profile</h4>
+          <p>QR code, history, saved messages, and calls in one tap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="download-cta">
+    <div class="wrap">
+      <div class="download-panel">
+        <div class="dl-left">
+          <h3>Install the latest version in a minute</h3>
+          <p>The APK is published straight to GitHub Releases — always current, right alongside the source code.</p>
+          <div class="dl-badges">
+            <div class="badge">🤖 <b>Android 8.0+</b></div>
+            <div class="badge">📦 <b>APK, not Play Store</b></div>
+            <div class="badge">🔓 <b>Open source</b></div>
+          </div>
+        </div>
+        <div class="dl-right">
+          <a href="download.html" class="btn btn-primary btn-block" data-role="latest-apk-btn">
+            <span data-role="btn-label">Download APK</span>
+          </a>
+          <a href="https://github.com/artemmetra2022/YODOMessenger/releases" class="btn btn-ghost btn-block" target="_blank" rel="noopener">All versions on GitHub</a>
+          <span class="dl-size">Direct link to GitHub Releases</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Built in the open, in front of the community</h2>
+        <p>Source code, issues, and change history all live on GitHub. Come contribute ideas, or just follow along.</p>
+        <div class="cta-row">
+          <a href="https://github.com/artemmetra2022/YODOMessenger" class="btn btn-primary" target="_blank" rel="noopener">Open the repository</a>
+          <a href="development.html" class="btn btn-ghost">How development works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="brand" style="margin-bottom:14px">
+          <span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12L21 4L14 21L11 13L3 12Z" fill="white"/></svg></span>
+          <span class="brand-name">Yodo<span class="dim">Messenger</span></span>
+        </a>
+        <p>Fast. Secure. Yours. A personal project built with Kotlin and Jetpack Compose.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Navigate</h5>
+        <a href="features.html">Features</a>
+        <a href="download.html">Download</a>
+        <a href="development.html">Development</a>
+        <a href="about.html">About</a>
+      </div>
+      <div class="foot-col">
+        <h5>Project</h5>
+        <a href="https://github.com/artemmetra2022/YODOMessenger" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/artemmetra2022/YODOMessenger/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/artemmetra2022/YODOMessenger/issues" target="_blank" rel="noopener">Issue tracker</a>
+      </div>
+      <div class="foot-col">
+        <h5>Language</h5>
+        <a href="../index.html">Русский</a>
+        <a href="index.html">English</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 YodoMessenger. An open-source personal project.</span>
+      <span class="made">Statically generated · GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>
