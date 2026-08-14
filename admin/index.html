@@ -20,6 +20,7 @@
     <nav class="nav-links">
       <a href="../index.html">Главная</a>
       <a href="../download.html">Скачать</a>
+      <a href="../feedback.html">Обращения</a>
       <a href="index.html" class="active">Админка</a>
     </nav>
     <div class="nav-right">
@@ -102,6 +103,15 @@
       </div>
 
       <div class="card">
+        <h3>Обращения от пользователей</h3>
+        <p>Жалобы на баги и предложения, отправленные через форму на сайте, попадают сюда — в Issues репозитория. Ниже последние открытые обращения.</p>
+        <div id="admin-issues" style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+          <p style="color:var(--text-faint);font-size:13.5px">Загрузка обращений…</p>
+        </div>
+        <a href="https://github.com/artemmetra2022/YODOMessenger/issues" target="_blank" rel="noopener" class="btn btn-ghost btn-block" style="margin-top:14px">Открыть все обращения на GitHub →</a>
+      </div>
+
+      <div class="card">
         <h3>Текущий последний релиз (проверка)</h3>
         <div class="version-list" data-role="version-list">
           <p style="color:var(--text-faint);font-size:13.5px">Загрузка…</p>
@@ -154,6 +164,46 @@
     document.getElementById('out-title').textContent = title;
     document.getElementById('out-notes').textContent = `## Что нового\n${notesMd}${sizeLine}`;
   });
+
+  // Load recent user-submitted issues (bug reports / suggestions) via the public GitHub API
+  (async function loadIssues(){
+    const el = document.getElementById('admin-issues');
+    if(!el) return;
+    try{
+      const res = await fetch('https://api.github.com/repos/artemmetra2022/YODOMessenger/issues?state=open&per_page=8&sort=created&direction=desc');
+      if(!res.ok) throw new Error('bad response');
+      const issues = (await res.json()).filter(i => !i.pull_request);
+      if(!issues.length){
+        el.innerHTML = '<p style="color:var(--text-faint);font-size:13.5px">Открытых обращений пока нет.</p>';
+        return;
+      }
+      el.innerHTML = issues.map(issue => {
+        const labels = (issue.labels || []).map(l => {
+          const isBug = (l.name || '').toLowerCase().includes('bug');
+          const color = isBug ? '#FF6961' : 'var(--accent-2)';
+          const bg = isBug ? 'rgba(255,69,58,.14)' : 'var(--accent-dim)';
+          return `<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:${bg};color:${color};margin-right:6px">${l.name}</span>`;
+        }).join('');
+        const date = new Date(issue.created_at).toLocaleDateString('ru-RU', { day:'numeric', month:'short', year:'numeric' });
+        return `
+          <a href="${issue.html_url}" target="_blank" rel="noopener" style="display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)">
+            <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+              <b style="font-size:14px;line-height:1.4">${escapeHtml(issue.title)}</b>
+              <span style="color:var(--text-faint);font-size:12px;white-space:nowrap">#${issue.number}</span>
+            </div>
+            <div style="margin-top:8px">${labels}<span style="color:var(--text-faint);font-size:12px">${date} · @${issue.user.login}</span></div>
+          </a>`;
+      }).join('');
+    }catch(err){
+      el.innerHTML = '<p style="color:var(--text-faint);font-size:13.5px">Не удалось загрузить список обращений. <a href="https://github.com/artemmetra2022/YODOMessenger/issues" target="_blank" rel="noopener" style="color:var(--accent-2)">Открыть на GitHub →</a></p>';
+    }
+  })();
+
+  function escapeHtml(str){
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
 </script>
 </body>
 </html>

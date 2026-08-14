@@ -96,6 +96,12 @@ async function hydrateDownloadWidgets(){
       const all = await fetchAllReleases();
       versionListEls.forEach(container => {
         container.innerHTML = '';
+        if(all.length <= 1){
+          const note = document.createElement('p');
+          note.style.cssText = 'color:var(--text-faint);font-size:13.5px;margin-bottom:14px';
+          note.textContent = lang === 'en' ? 'Only 1 release is available so far.' : 'Пока доступен только 1 релиз.';
+          container.appendChild(note);
+        }
         all.slice(0, 8).forEach((rel, idx) => {
           const a = pickApkAsset(rel);
           const row = document.createElement('div');
@@ -129,8 +135,22 @@ async function hydrateDownloadWidgets(){
   }
 }
 
+/* ---------------- FAQ accordion ---------------- */
+function initFaq(){
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    if(!q) return;
+    q.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      item.closest('.faq-list').querySelectorAll('.faq-item.open').forEach(o => { if(o !== item) o.classList.remove('open'); });
+      item.classList.toggle('open', !wasOpen);
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
+  initFaq();
   if(document.querySelector('[data-role="latest-apk-btn"], [data-role="latest-apk-meta"], [data-role="version-list"]')){
     hydrateDownloadWidgets();
   }

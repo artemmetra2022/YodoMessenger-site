@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сообщить о баге или предложить улучшение — YodoMessenger</title>
+<meta name="description" content="Форма для отправки жалоб на баги и предложений по улучшению YodoMessenger. Обращения приходят напрямую в трекер задач проекта на GitHub.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="bg-field"></div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12L21 4L14 21L11 13L3 12Z" fill="white"/></svg></span>
+      <span class="brand-name">Yodo<span class="dim">Messenger</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Главная</a>
+      <a href="features.html">Функции</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="download.html">Скачать</a>
+      <a href="development.html">Разработка</a>
+      <a href="feedback.html" class="active">Сообщить о проблеме</a>
+      <a href="about.html">О проекте</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <a href="feedback.html" class="on">RU</a>
+        <a href="en/feedback.html">EN</a>
+      </div>
+      <a href="download.html" class="btn btn-primary btn-sm">Скачать APK</a>
+      <button class="burger" aria-label="Меню">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mnav">
+  <div class="mnav-panel">
+    <button class="mnav-close">✕ Закрыть</button>
+    <a href="index.html">Главная</a>
+    <a href="features.html">Функции</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="download.html">Скачать</a>
+    <a href="development.html">Разработка</a>
+    <a href="feedback.html">Сообщить о проблеме</a>
+    <a href="about.html">О проекте</a>
+    <a href="en/feedback.html">English version</a>
+  </div>
+</div>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Обратная связь</span>
+      <h1>Нашли баг? Есть идея? Расскажите</h1>
+      <p>Заполните форму — она соберёт всё в аккуратный отчёт и отправит его прямо в трекер задач проекта на GitHub. Обращения видны разработчику и попадают в общий список Issues, без регистрации на сайте.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="alert alert-info">
+        Отправка откроет GitHub на странице нового Issue с уже заполненными полями — останется нажать «Submit new issue». Аккаунт GitHub нужен только для этого последнего шага (можно зарегистрироваться бесплатно за минуту).
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Тип обращения</h3>
+          <div class="fb-type-row" id="fb-type-row">
+            <button type="button" class="fb-type active" data-type="bug">
+              <span class="fb-type-ico" style="background:rgba(255,69,58,.14);color:#FF6961">🐞</span>
+              <span><b>Баг</b><br><span class="fb-type-sub">Что-то не работает</span></span>
+            </button>
+            <button type="button" class="fb-type" data-type="idea">
+              <span class="fb-type-ico" style="background:var(--accent-dim);color:var(--accent-2)">💡</span>
+              <span><b>Предложение</b><br><span class="fb-type-sub">Идея улучшения</span></span>
+            </button>
+          </div>
+
+          <div class="form-field">
+            <label for="fb-title">Коротко о сути</label>
+            <input type="text" id="fb-title" placeholder="Например: не открывается вложение в групповом чате">
+          </div>
+
+          <div class="form-field" id="fb-steps-field">
+            <label for="fb-steps">Шаги, чтобы воспроизвести (по одному на строку)</label>
+            <textarea id="fb-steps" placeholder="Открыть групповой чат&#10;Нажать на фото во вложении&#10;Экран остаётся чёрным"></textarea>
+          </div>
+
+          <div class="form-field" id="fb-expected-field">
+            <label for="fb-expected">Что ожидали увидеть</label>
+            <textarea id="fb-expected" placeholder="Фото должно открыться в полноэкранном просмотре"></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="fb-details">Дополнительные детали <span style="color:var(--text-faint);font-weight:400">(необязательно)</span></label>
+            <textarea id="fb-details" placeholder="Модель телефона, версия Android, версия приложения — если знаете"></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="fb-contact">Как с вами связаться <span style="color:var(--text-faint);font-weight:400">(необязательно)</span></label>
+            <input type="text" id="fb-contact" placeholder="Telegram, email или ник — если нужна обратная связь">
+          </div>
+
+          <button class="btn btn-primary btn-block" id="fb-generate-btn">Сформировать обращение →</button>
+          <p class="hint">Обращение не отправляется автоматически с этого сайта — статический хостинг GitHub Pages не хранит секретных ключей для доступа к репозиторию. Кнопка выше подготовит текст и откроет GitHub, где вы подтвердите отправку одним нажатием.</p>
+        </div>
+
+        <div class="card">
+          <h3>Предпросмотр обращения</h3>
+          <p>Так это обращение увидит разработчик в трекере задач.</p>
+
+          <div class="form-field">
+            <label>Заголовок</label>
+            <div class="code-block mono" id="fb-out-title">—</div>
+          </div>
+          <div class="form-field">
+            <label>Метка</label>
+            <div class="code-block mono" id="fb-out-label">bug</div>
+          </div>
+          <div class="form-field">
+            <label>Текст обращения (Markdown)</label>
+            <div class="code-block" id="fb-out-body" style="white-space:pre-wrap">—</div>
+          </div>
+
+          <a class="btn btn-primary btn-block" id="fb-open-gh-btn" href="https://github.com/artemmetra2022/YODOMessenger/issues/new" target="_blank" rel="noopener">Открыть на GitHub и отправить →</a>
+          <p class="hint">Если у вас нет аккаунта GitHub — можно создать его бесплатно на этой же странице за пару шагов, либо связаться напрямую через контакты в разделе «О проекте».</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:8px">
+        <h3>Куда попадает обращение</h3>
+        <p>Все жалобы и предложения складываются в один список — <a href="https://github.com/artemmetra2022/YODOMessenger/issues" target="_blank" rel="noopener" style="color:var(--accent-2)">Issues репозитория YODOMessenger на GitHub</a>. Разработчик получает уведомление о каждом новом обращении и отвечает там же, в треде под вашим сообщением.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="index.html" class="brand" style="margin-bottom:14px">
+          <span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12L21 4L14 21L11 13L3 12Z" fill="white"/></svg></span>
+          <span class="brand-name">Yodo<span class="dim">Messenger</span></span>
+        </a>
+        <p>Быстрый. Безопасный. Твой. Личный проект на Kotlin и Jetpack Compose.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Навигация</h5>
+        <a href="features.html">Функции</a>
+        <a href="download.html">Скачать</a>
+        <a href="development.html">Разработка</a>
+        <a href="feedback.html">Сообщить о проблеме</a>
+        <a href="about.html">О проекте</a>
+      </div>
+      <div class="foot-col">
+        <h5>Проект</h5>
+        <a href="https://github.com/artemmetra2022/YODOMessenger" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/artemmetra2022/YODOMessenger/releases" target="_blank" rel="noopener">Релизы</a>
+        <a href="https://github.com/artemmetra2022/YODOMessenger/issues" target="_blank" rel="noopener">Баг-трекер</a>
+      </div>
+      <div class="foot-col">
+        <h5>Язык</h5>
+        <a href="feedback.html">Русский</a>
+        <a href="en/feedback.html">English</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 YodoMessenger. Личный проект с открытым исходным кодом.</span>
+      <span class="made">Сайт сгенерирован статически · GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  const REPO = 'artemmetra2022/YODOMessenger';
+  let type = 'bug';
+
+  const typeRow = document.getElementById('fb-type-row');
+  const stepsField = document.getElementById('fb-steps-field');
+  const expectedField = document.getElementById('fb-expected-field');
+
+  typeRow.addEventListener('click', (e) => {
+    const btn = e.target.closest('.fb-type');
+    if(!btn) return;
+    type = btn.dataset.type;
+    typeRow.querySelectorAll('.fb-type').forEach(b => b.classList.toggle('active', b === btn));
+    const isBug = type === 'bug';
+    stepsField.style.display = isBug ? '' : 'none';
+    expectedField.querySelector('label').textContent = isBug ? 'Что ожидали увидеть' : 'Какую проблему это решает / зачем это нужно';
+    document.getElementById('fb-out-label').textContent = isBug ? 'bug' : 'enhancement';
+  });
+
+  document.getElementById('fb-generate-btn').addEventListener('click', () => {
+    const title = document.getElementById('fb-title').value.trim();
+    const steps = document.getElementById('fb-steps').value.trim();
+    const expected = document.getElementById('fb-expected').value.trim();
+    const details = document.getElementById('fb-details').value.trim();
+    const contact = document.getElementById('fb-contact').value.trim();
+
+    const prefix = type === 'bug' ? '[Баг] ' : '[Предложение] ';
+    const fullTitle = title ? prefix + title : prefix + '(без темы)';
+
+    let body = '';
+    if(type === 'bug'){
+      body += '## Шаги воспроизведения\n' + (steps ? steps.split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>`${i+1}. ${l}`).join('\n') : '_не указано_') + '\n\n';
+      body += '## Ожидаемое поведение\n' + (expected || '_не указано_') + '\n\n';
+    } else {
+      body += '## Идея\n' + (title || '_не указано_') + '\n\n';
+      body += '## Зачем это нужно\n' + (expected || '_не указано_') + '\n\n';
+    }
+    if(details) body += '## Дополнительные детали\n' + details + '\n\n';
+    if(contact) body += '## Контакт для обратной связи\n' + contact + '\n\n';
+    body += '---\n_Отправлено через форму обратной связи на сайте._';
+
+    document.getElementById('fb-out-title').textContent = fullTitle;
+    document.getElementById('fb-out-body').textContent = body;
+
+    const label = type === 'bug' ? 'bug' : 'enhancement';
+    const url = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(fullTitle)}&body=${encodeURIComponent(body)}&labels=${encodeURIComponent(label)}`;
+    document.getElementById('fb-open-gh-btn').href = url;
+  });
+})();
+</script>
+</body>
+</html>
