@@ -1,0 +1,13 @@
+{
+  "name": "YodoMessenger",
+  "short_name": "YodoMessenger",
+  "description": "Быстрый, безопасный мессенджер с офлайн-обменом рядом и открытым исходным кодом.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

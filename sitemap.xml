@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://artemmetra2022.github.io/YODOMessenger/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artemmetra2022.github.io/YODOMessenger/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://artemmetra2022.github.io/YODOMessenger/index.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://artemmetra2022.github.io/YODOMessenger/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artemmetra2022.github.io/YODOMessenger/en/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://artemmetra2022.github.io/YODOMessenger/features.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://artemmetra2022.github.io/YODOMessenger/download.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artemmetra2022.github.io/YODOMessenger/en/download.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://artemmetra2022.github.io/YODOMessenger/download.html"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://artemmetra2022.github.io/YODOMessenger/development.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artemmetra2022.github.io/YODOMessenger/en/development.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://artemmetra2022.github.io/YODOMessenger/development.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://artemmetra2022.github.io/YODOMessenger/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artemmetra2022.github.io/YODOMessenger/en/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://artemmetra2022.github.io/YODOMessenger/about.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://artemmetra2022.github.io/YODOMessenger/feedback.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://artemmetra2022.github.io/YODOMessenger/en/feedback.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://artemmetra2022.github.io/YODOMessenger/feedback.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>

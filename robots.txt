@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://artemmetra2022.github.io/YODOMessenger/sitemap.xml

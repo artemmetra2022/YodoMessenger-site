@@ -148,9 +148,112 @@ function initFaq(){
   });
 }
 
+/* ---------------- scroll reveal ---------------- */
+function initReveal(){
+  const els = document.querySelectorAll('.reveal, .reveal-stagger');
+  if(!els.length) return;
+  if(!('IntersectionObserver' in window)){
+    els.forEach(el => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+}
+
+/* ---------------- back to top ---------------- */
+function initBackToTop(){
+  const btn = document.querySelector('.back-to-top');
+  if(!btn) return;
+  const toggle = () => btn.classList.toggle('show', window.scrollY > 640);
+  window.addEventListener('scroll', toggle, { passive: true });
+  toggle();
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+/* ---------------- toast ---------------- */
+let toastTimer = null;
+function showToast(message){
+  let toast = document.querySelector('.toast');
+  if(!toast){
+    toast = document.createElement('div');
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+/* ---------------- copy-to-clipboard buttons ---------------- */
+function initCopyButtons(){
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const value = btn.getAttribute('data-copy');
+      const doneLabel = btn.getAttribute('data-copy-done') || 'Скопировано';
+      const originalHTML = btn.innerHTML;
+      try{
+        await navigator.clipboard.writeText(value);
+      }catch(e){
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); }catch(err){}
+        document.body.removeChild(ta);
+      }
+      btn.classList.add('copied');
+      const label = btn.querySelector('.copy-label');
+      if(label) label.textContent = doneLabel; else btn.textContent = doneLabel;
+      showToast(doneLabel);
+      setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = originalHTML; }, 1800);
+    });
+  });
+}
+
+/* ---------------- animated stat counters ---------------- */
+function initCounters(){
+  const els = document.querySelectorAll('[data-count]');
+  if(!els.length) return;
+  const animate = (el) => {
+    const target = parseFloat(el.getAttribute('data-count'));
+    const suffix = el.getAttribute('data-suffix') || '';
+    const duration = 1100;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = (Number.isInteger(target) ? Math.round(val) : val.toFixed(1)) + suffix;
+      if(p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if(!('IntersectionObserver' in window)){ els.forEach(animate); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){ animate(entry.target); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.4 });
+  els.forEach(el => io.observe(el));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initFaq();
+  initReveal();
+  initBackToTop();
+  initCopyButtons();
+  initCounters();
   if(document.querySelector('[data-role="latest-apk-btn"], [data-role="latest-apk-meta"], [data-role="version-list"]')){
     hydrateDownloadWidgets();
   }
