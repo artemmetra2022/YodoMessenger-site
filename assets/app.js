@@ -14,7 +14,8 @@ function initTheme(){
   const saved = localStorage.getItem('yodo-theme');
   const preferred = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   root.setAttribute('data-theme', preferred);
-  document.querySelectorAll('.theme-toggle').forEach(btn => {
+  const toggles = document.querySelectorAll('.theme-toggle, .mnav-theme');
+  toggles.forEach(btn => {
     btn.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
